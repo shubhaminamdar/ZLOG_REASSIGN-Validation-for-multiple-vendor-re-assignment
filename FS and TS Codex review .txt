@@ -1,0 +1,32 @@
+
+Critical: VT02N implementation point is unresolved, so DOI #2 is not execution-ready.
+FS_Multiple_Vendor_Reassignment_Validation.md:439, TS_Multiple_Vendor_Reassignment_Validation.md:667, TS_Multiple_Vendor_Reassignment_Validation.md:1012
+
+Critical: Change plan is still “Draft/Planned” across CH-01..CH-06, not a committed implementation plan.
+FS_Multiple_Vendor_Reassignment_Validation.md:9, TS_Multiple_Vendor_Reassignment_Validation.md:9, TS_Multiple_Vendor_Reassignment_Validation.md:1031
+
+High: Acceptance criteria expects a modular VT02N controller design, but TS Part-B is still mostly inline pseudo-flow with candidate exits.
+.tmp_acceptance_extracted.txt:14, .tmp_acceptance_extracted.txt:44, TS_Multiple_Vendor_Reassignment_Validation.md:680
+
+High bug risk: VT02N logic does not specify ALPHA conversion for vendor before compare/lookup; existing codebase pattern does.
+TS_Multiple_Vendor_Reassignment_Validation.md:694, ZLOG_CHNGE_TRUCK_VEND.txt:2235
+
+High business-rule gap: ACK_STAT/VBTYP filter is still open; wrong filter choice can block valid changes or allow invalid ones.
+FS_Multiple_Vendor_Reassignment_Validation.md:440, TS_Multiple_Vendor_Reassignment_Validation.md:743, ZLOG_CHNGE_TRUCK_VEND_CLS.txt:237, ZLOG_CHNGE_TRUCK_VEND.txt:795
+
+Medium: CH-04 modular methods are documented but not yet reflected in class interface/artifacts (plan gap).
+TS_Multiple_Vendor_Reassignment_Validation.md:262, ZLOG_CHNGE_TRUCK_VEND_CLS.txt:6
+
+Medium: No concrete transport/object list for VT02N enhancement (exit include/class, CMOD/BAdI impl, message objects, tests).
+This will slow build and SIT handover even if logic is correct.
+
+DOI coverage check
+
+Enhanced radio button changes: Partially covered in FS/TS, but still draft/planned.
+VT02N restriction via ZLOG_TAA: Functionally covered, but blocked by unresolved enhancement point + open filter decisions.
+Rate-check modularization: Documented intent exists, but implementation readiness is incomplete (planned, not locked into concrete artifact changes).
+Natural next steps:
+
+Freeze enhancement object (EXIT_SAPLV56U_001 vs BAdI) and transport design.
+Close ACK_STAT/VBTYP decision with business and encode in FR/TS explicitly.
+Add ALPHA-conversion and edge-case tests to VT02N plan before build sign-off.

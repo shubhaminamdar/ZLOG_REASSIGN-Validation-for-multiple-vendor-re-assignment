@@ -1,0 +1,3 @@
+1- Changes to be done for "Enhanced" radio button.
+2- Requirement is to restrict the Vendor code change functinality in Shipment when the vendor code is changed through transaction VT02N (Shipment number entry not available in ZLOG_TAA table along with new vendor code which is changed). Vendor code change in shipment only to be allowed if program input Shipment and vendor code combination entry is avaialbe in ZLOG_TAA table.
+3- Modularize the logic for Rate check as given in "FS_VT02N_Vendor_Change_ZLOG_TAA_Restriction".

@@ -1,0 +1,53 @@
+CODEX Code Changes - Highlight Summary
+
+Target FS/TS:
+- FS_Multiple_Vendor_Reassignment_Validation_v1.1
+- TS_Multiple_Vendor_Reassignment_Validation_v1.1
+
+1) Class Interface + Modular Methods Added
+File: ABAP_Sources\Includes\ZLOG_CHNGE_TRUCK_VEND_CLS.txt
+
+Added new method declarations in class definition:
+- get_reason_code
+- handle_same_rate_logic
+- perform_rate_validation
+- calculate_freight_rate
+- determine_interchange_vendor
+- handle_rate_error
+- update_shipment_header
+- apply_special_procedure
+- update_ship_flag_log
+
+Reference lines:
+- Declarations: 14, 17, 21, 23, 24, 25, 26, 30, 34
+- Implementations start at: 1129, 1141, 1155, 1168, 1174, 1180, 1186, 1201, 1216
+
+2) Save Flow Refactored To Modular Calls (ABAP source program copy)
+File: ABAP_Sources\Programs\ZLOG_CHNGE_TRUCK_VEND.txt
+
+Changes in MODULE user_command_9000:
+- Added local reason code variable: lv_reason TYPE char3 (line 474)
+- Replaced inline R13/R16/R15/R18 branching with modular method calls:
+  - go_assign->get_reason_code (line 2214)
+  - go_assign->handle_same_rate_logic (line 2220)
+  - go_assign->perform_rate_validation (line 2227)
+  - go_assign->update_shipment_header (line 2251)
+  - go_assign->apply_special_procedure (line 2258)
+  - go_assign->update_ship_flag_log (line 2265)
+
+3) Save Flow Refactored To Modular Calls (root program copy)
+File: ZLOG_CHNGE_TRUCK_VEND.txt
+
+Changes mirrored for consistency:
+- Added local reason code variable: lv_reason TYPE char3 (line 468)
+- Modular method calls inserted:
+  - go_assign->get_reason_code (line 2201)
+  - go_assign->handle_same_rate_logic (line 2207)
+  - go_assign->perform_rate_validation (line 2214)
+  - go_assign->update_shipment_header (line 2238)
+  - go_assign->apply_special_procedure (line 2245)
+  - go_assign->update_ship_flag_log (line 2252)
+
+Notes:
+- Existing logic inside validate_rate remains active and is now invoked via calculate_freight_rate.
+- Existing CH-01/CH-02/CH-03 related behavior already present in source was not removed.
